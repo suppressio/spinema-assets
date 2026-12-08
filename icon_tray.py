@@ -13,6 +13,7 @@ for the disc's state): one image to keep in step with the loader.
 """
 import math
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -37,7 +38,7 @@ def rgb(color: tuple[float, float, float]) -> tuple[int, int, int]:
 
 
 def pastel(t: float) -> tuple[int, int, int]:
-    for (p0, c0), (p1, c1) in zip(PASTEL, PASTEL[1:], strict=False):
+    for (p0, c0), (p1, c1) in pairwise(PASTEL):
         if p0 <= t <= p1:
             u = (t - p0) / (p1 - p0)
             r, g, b = (a + (b - a) * u for a, b in zip(c0, c1, strict=True))
@@ -99,7 +100,7 @@ def main(folder: Path) -> None:
     icons[256].save(folder / "spinema.png")
     icons[256].save(folder / "spinema.ico", sizes=[(s, s) for s in ICO_SIZES],
                     append_images=[icons[s] for s in ICO_SIZES if s != 256])
-    print(f"wrote {folder / 'spinema.png'} and {folder / 'spinema.ico'}")
+    sys.stdout.write(f"wrote {folder / 'spinema.png'} and {folder / 'spinema.ico'}\n")
 
 
 if __name__ == "__main__":
